@@ -11,6 +11,11 @@ window.MOMENTS = [
   {id:"sentence", label:"Ten more years",     when:"November 2026"}
 ];
 window.PRESS = [
+  {date:"2026-11-08", outlet:"Unidivers", type:"opinion", region:"Europe", moment:"sentence", by:"Eudoxie Trofimenko", title:"Joshua Wong, condamné jusqu’en 2036 : à Hong Kong, le prix d’une parole adressée au monde", url:"https://unidivers.fr/joshua-wong-hong-kong-prison-parole-monde/"},
+  {date:"2026-11-06", outlet:"Causeur", type:"opinion", region:"Europe", moment:"sentence", by:"Michel Segal", title:"Joshua Wong, pour l’exemple", url:"https://www.causeur.fr/chine-hong-kong-joshua-wong-pour-l-exemple-336786"},
+  {date:"2026-11-05", outlet:"L’Espresso", type:"news", region:"Europe", moment:"sentence", by:"Lavinia Ceci", title:"L’attivista Joshua Wong, impegnato nella lotta per un regime democratico a Hong Kong, è stato condannato a 10 anni di carcere", url:"https://lespresso.it/c/mondo/2026/11/05/chi-e-joshua-wong-condanna-dieci-anni-carcere-hong-kong/65753"},
+  {date:"2026-10-13", outlet:"Human Rights Foundation", type:"rights", region:"Global", moment:"birthday", title:"Joshua Wong: A Boy, A Ballot, A Cell", url:"https://hrf.org/latest/joshua-wong-a-boy-a-ballot-a-cell/"},
+  {date:"2026-09-07", outlet:"Christian Today", type:"news", region:"UK", moment:"plea", by:"Anugrah Kumar", title:"Calls for release of Christian pro-democracy activist Joshua Wong", url:"https://www.christiantoday.com/news/calls-for-release-of-christian-pro-democracy-activist-joshua-wong"},
   {date:"2026-11-11", outlet:"Human Rights in China", type:"rights", region:"Global", moment:"sentence", title:"HRIC Weekly Brief, 10 November 2026: Joshua Wong and Au Kam San sentenced", url:"https://news.hrichina.org/p/hric-weekly-brief-928"},
   {date:"2026-11-05", outlet:"The Reporter (報導者)", type:"news", region:"Asia", moment:"sentence", by:"謝馥伊", title:"「不要忘記他」：黃之鋒獄中被控「勾結外國勢力」再判10年，延至2036年出獄", url:"https://www.twreporter.org/a/hong-kong-joshua-wong-gets-10-more-years-in-jail-for-foreign-collusion"},
   {date:"2026-09-02", outlet:"ECR Group, European Parliament", type:"opinion", region:"Europe", moment:"plea", title:"Procaccini: Joshua Wong is being punished for defending freedom", url:"https://ecrgroup.eu/procaccini-joshua-wong-is-being-punished-for-defending-freedom/"},
