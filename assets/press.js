@@ -11,6 +11,8 @@ window.MOMENTS = [
   {id:"sentence", label:"Ten more years",     when:"November 2026"}
 ];
 window.PRESS = [
+  {date:"2026-12-01", outlet:"Amnesty International Germany", type:"rights", region:"Europe", moment:"sentence", title:"China / Hongkong: Joshua Wong (Dezember 2026)", url:"https://www.amnesty.de/mitmachen/brief-gegen-das-vergessen/china-hongkong-joshua-wong-dezember-2026-2026-12-01"},
+  {date:"2026-09-04", outlet:"Domino Theory", type:"news", region:"US", moment:"plea", by:"Harry Saunders", title:"Joshua Wong Pleads Guilty, Pushes for Leniency in Hong Kong Trial", url:"https://dominotheory.com/joshua-wong-pleads-guilty-pushes-for-leniency-in-hong-kong-trial/"},
   {date:"2026-11-08", outlet:"Unidivers", type:"opinion", region:"Europe", moment:"sentence", by:"Eudoxie Trofimenko", title:"Joshua Wong, condamné jusqu’en 2036 : à Hong Kong, le prix d’une parole adressée au monde", url:"https://unidivers.fr/joshua-wong-hong-kong-prison-parole-monde/"},
   {date:"2026-11-06", outlet:"Causeur", type:"opinion", region:"Europe", moment:"sentence", by:"Michel Segal", title:"Joshua Wong, pour l’exemple", url:"https://www.causeur.fr/chine-hong-kong-joshua-wong-pour-l-exemple-336786"},
   {date:"2026-11-05", outlet:"L’Espresso", type:"news", region:"Europe", moment:"sentence", by:"Lavinia Ceci", title:"L’attivista Joshua Wong, impegnato nella lotta per un regime democratico a Hong Kong, è stato condannato a 10 anni di carcere", url:"https://lespresso.it/c/mondo/2026/11/05/chi-e-joshua-wong-condanna-dieci-anni-carcere-hong-kong/65753"},
