@@ -6,6 +6,9 @@
 // via: if we link to a news report of the post rather than the post itself, name the outlet here.
 // id: optional; needed if one person has two quotes on the same date.
 window.VOICES = [
+  {date:"2026-12-07", kind:"government", who:"Thirteen governments, including the UK", role:"Joint statement by UN member states on the human rights situation in China, published by the Foreign Office", country:"UK", where:"United Nations, New York",
+   quote:"Authorities have imposed harsh sentences on pro-democracy activists such as Jimmy Lai, Joshua Wong …",
+   url:"https://www.gov.uk/government/speeches/joint-statement-on-the-human-rights-situation-in-china"},
   {date:"2026-11-20", kind:"parliament", who:"Senator Josh Hawley", role:"US Senator for Missouri, in a letter to Secretary of State Marco Rubio", country:"US", where:"US Senate",
    quote:"Joshua is a patriot who is being persecuted by the CCP for standing up to tyranny.",
    url:"https://www.hawley.senate.gov/hawley-urges-state-department-to-advocate-for-release-of-hong-kong-rights-champion-joshua-wong/"},
