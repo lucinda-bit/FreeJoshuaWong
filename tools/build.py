@@ -359,11 +359,11 @@ window.addEventListener('DOMContentLoaded',function(){
 """ + footer(0, '<script src="assets/messages.js"></script>\n')
 
 LATEST = [
+    ("Hong Kong Watch", "Briefing on human rights developments in November 2026, including Joshua’s sentence and appeal", "7 Dec 2026", "https://www.hongkongwatch.org/all-posts/2026/12/7/hong-kong-watch-briefing-on-human-rights-developments-november-2026"),
     ("GOV.UK · UK and 12 other countries", "Joint statement at the UN on human rights in China names Joshua’s “harsh” sentence", "7 Dec 2026", "https://www.gov.uk/government/speeches/joint-statement-on-the-human-rights-situation-in-china"),
     ("Associated Press", "Joshua Wong appeals his 10-year prison term in Hong Kong national security case", "4 Dec 2026", "https://abcnews.com/International/wireStory/joshua-wong-appeals-10-year-prison-term-hong-138655460"),
     ("Amnesty International Germany", "Letter-writing appeal for Joshua Wong, December 2026 (in German)", "1 Dec 2026", "https://www.amnesty.de/mitmachen/brief-gegen-das-vergessen/china-hongkong-joshua-wong-dezember-2026-2026-12-01"),
     ("Euronews", "European Parliament calls for the release of Au Kam San and Joshua Wong (in Italian)", "27 Nov 2026", "https://it.euronews.com/2026/11/27/parlamento-europeo-chiede-la-liberazione-dellattivista-di-macao-au-kam-san-e-di-joshua-won"),
-    ("Hong Kong Watch", "European Parliament calls to free Joshua Wong and Au Kam San", "26 Nov 2026", "https://www.hongkongwatch.org/all-posts/2026/11/26/european-parliament-calls-to-free-joshua-wong-and-au-kam-san"),
 ]
 
 # ---------------- THE CASE ----------------

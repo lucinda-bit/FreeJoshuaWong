@@ -11,6 +11,8 @@ window.MOMENTS = [
   {id:"sentence", label:"Ten more years",     when:"November 2026"}
 ];
 window.PRESS = [
+  {date:"2026-12-07", outlet:"Hong Kong Watch", type:"rights", region:"UK", moment:"sentence", by:"Megan Khoo", title:"Hong Kong Watch Briefing on Human Rights Developments: November 2026", url:"https://www.hongkongwatch.org/all-posts/2026/12/7/hong-kong-watch-briefing-on-human-rights-developments-november-2026"},
+  {date:"2026-12-07", outlet:"South China Morning Post", type:"news", region:"Asia", moment:"sentence", paywall:true, by:"Jess Ma", title:"Hong Kong slams US-led accusations on activists’ jail terms as ‘untrue and biased’", url:"https://www.scmp.com/news/hong-kong/law-and-crime/article/3377038/hong-kong-slams-us-led-accusations-activists-jail-terms-untrue-and-biased"},
   {date:"2026-12-04", outlet:"Associated Press", type:"news", region:"US", moment:"sentence", by:"Kanis Leung", title:"Joshua Wong appeals his 10-year prison term in Hong Kong national security case", url:"https://abcnews.com/International/wireStory/joshua-wong-appeals-10-year-prison-term-hong-138655460"},
   {date:"2026-12-04", outlet:"South China Morning Post", type:"news", region:"Asia", moment:"sentence", paywall:true, title:"Hong Kong activist Joshua Wong appeals against 10-year collusion sentence", url:"https://www.scmp.com/news/hong-kong/law-and-crime/article/3376845/hong-kong-activist-joshua-wong-appeals-against-10-year-collusion-sentence"},
   {date:"2026-12-04", outlet:"AFP / Malay Mail", type:"news", region:"Asia", moment:"sentence", title:"Hong Kong activist Joshua Wong appeals 10-year jail sentence for collusion", url:"https://www.malaymail.com/news/world/2026/12/04/hong-kong-activist-joshua-wong-appeals-10-year-jail-sentence-for-collusion/245887"},
