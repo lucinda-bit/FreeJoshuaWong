@@ -6,6 +6,12 @@
 // via: if we link to a news report of the post rather than the post itself, name the outlet here.
 // id: optional; needed if one person has two quotes on the same date.
 window.VOICES = [
+  {date:"2026-12-10", kind:"government", who:"European Union", role:"EU Delegation to China, statement on International Human Rights Day", country:"EU", where:"Statement",
+   quote:"We continue to call for the immediate and unconditional release of Jimmy Lai, Chow Hang-tung, Joshua Wong …",
+   url:"https://www.eeas.europa.eu/delegations/china/china-statement-international-human-rights-day-2026_en"},
+  {date:"2026-12-10", kind:"rights", who:"Benedict Rogers", role:"Chair of Trustees, Hong Kong Watch, on International Human Rights Day", country:"UK", where:"Statement",
+   quote:"Jimmy Lai, Joshua Wong, Chow Hang-tung and many other Hong Kong political prisoners remain behind bars.",
+   url:"https://www.hongkongwatch.org/all-posts/2026/12/10/hong-kong-watch-marks-international-human-rights-day-and-its-ninth-anniversary"},
   {date:"2026-12-07", kind:"government", who:"Thirteen governments, including the UK", role:"Joint statement by UN member states on the human rights situation in China, published by the Foreign Office", country:"UK", where:"United Nations, New York",
    quote:"Authorities have imposed harsh sentences on pro-democracy activists such as Jimmy Lai, Joshua Wong …",
    url:"https://www.gov.uk/government/speeches/joint-statement-on-the-human-rights-situation-in-china"},
