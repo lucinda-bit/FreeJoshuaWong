@@ -1191,3 +1191,10 @@ nav.top .links a,nav.top .btn{white-space:nowrap}
 .vlight video{max-height:calc(100vh - 140px);max-width:100%;aspect-ratio:9/16;background:#000;border:1px solid rgba(244,242,236,.15)}
 .vlight-x{position:absolute;top:12px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,242,236,.4);background:transparent;color:var(--paper);font-size:28px;line-height:1;cursor:pointer}
 .vlight-more{font-family:var(--label);font-weight:700;font-size:14px;color:var(--accent)}
+/* Share the video file */
+.vshare{margin:0 0 26px}
+.vshare .btn{font-size:15px;padding:18px 26px}
+.vshare-status{margin:10px 0 0;font-size:14px;min-height:1.2em;color:var(--accent)}
+.get-page{min-height:70vh;display:flex;align-items:center}
+.get-page h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:56px;line-height:.95;margin:0 0 18px}
+.get-page p{font-size:19px;max-width:560px}

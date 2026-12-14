@@ -959,6 +959,7 @@ def tracker(h="Asked and answered"):
     </div>"""
 
 VIDEOS = [
+    ("uk.html", "Campaign video · Dec 2026", "This is the UK", "Beijing’s crackdown on Hong Kongers in Britain. Watch it, download it, post it.", "images/uk-crackdown-poster.jpg", False),
     ("film.html", "Film", "Joshua: Prisoner vs. Superpower", "The new short film, first shown in Parliament on 13 October 2026.", "images/film-poster.jpg?v=2", False),
     ("#exchange-nov", "House of Commons · 10 Nov 2026", "Emily Darlington MP", "Asks the Government to call for Joshua’s release, five days after his sentence.", "images/commons-2026-11-10-poster.jpg", False),
     ("#exchange-kearns", "House of Commons · 10 Nov 2026", "Alicia Kearns MP", "For the Opposition: Joshua and Jimmy Lai remain imprisoned for speaking out for democracy.", "images/commons-2026-11-10-kearns-poster.jpg", False),
@@ -1439,47 +1440,111 @@ REEL_POSTS = [
     "Britain signed the Joint Declaration in 1984 and guaranteed Hong Kong’s freedoms for fifty years. Joshua Wong only asked us to keep our word. He has now been sentenced to ten years.",
 ]
 
-def video():
-    h = head("What has the Prime Minister done for Joshua?",
-             "A short video from the Free Joshua Wong campaign. Watch, download and share it.", "video.html")
-    if os.path.exists(os.path.join(ROOT, REEL_IMAGE)):
-        h = h.replace(f"{SITE}/images/share-card.jpg", f"{SITE}/{REEL_IMAGE}")
-    if REEL_UNLISTED:
+# Every campaign video that people should download and post gets a page built by reel_page().
+# To add one: put the MP4 in media/ and a poster JPG in images/, add an entry to REELS, rebuild.
+# Each entry also makes a direct-download link at freejoshuawong.org/get/<slug>/ (use it in emails).
+REELS = [
+    dict(page="video.html", slug="pm-video", src=REEL, poster=REEL_POSTER, image=REEL_IMAGE,
+         w=1080, h=1920, name="Free-Joshua-Wong-video.mp4",
+         title="What has the Prime Minister done for Joshua?",
+         h1="What has the Prime Minister<br><em>done for Joshua?</em>",
+         desc="A short video from the Free Joshua Wong campaign. Watch, download and share it.",
+         lede="Joshua Wong has been in prison since 23 November 2020. On 5 November 2026 he was given ten more years. Watch the video, download it and share it.",
+         share_text="What has the Prime Minister done for Joshua Wong? #FreeJoshuaWong #JoshuaWong",
+         posts=[t + " #FreeJoshuaWong #JoshuaWong" for t in REEL_POSTS], autoplay=False, unlisted=REEL_UNLISTED),
+    dict(page="uk.html", slug="uk-crackdown", src="media/uk-crackdown.mp4?v=1",
+         poster="images/uk-crackdown-poster.jpg", play_y=0.74, image="",
+         w=360, h=640, name="Free-Joshua-Wong-Beijing-in-Britain.mp4",
+         title="This is the UK: Beijing’s crackdown on our streets",
+         h1="This is <em>the UK</em>",
+         desc="Bounties on Hong Kongers who live in Britain, letters asking them to inform on their neighbours, and spying convictions at the Old Bailey. Watch, download and share the video.",
+         lede="Bounties on Hong Kongers who now live in Britain. Letters asking them to inform on their neighbours. Spying convictions at the Old Bailey. And Joshua Wong, given ten more years in November for working with Nathan Law, who lives here with a bounty on his head.",
+         share_text="Beijing’s crackdown already reaches our streets: bounties, informant letters, spying convictions at the Old Bailey. Words are not consequences. #FreeJoshuaWong #JoshuaWong #G20",
+         posts=["The Prime Minister is at the G20 with Xi Jinping. Here at home, Hong Kongers have bounties on their heads and letters asking them to inform on their neighbours. Will he raise it? Joshua Wong got ten more years. #FreeJoshuaWong #G20",
+                "Britain leads the G20 next year. Beijing’s crackdown already reaches our streets: bounties, informant letters, spying convictions at the Old Bailey. Words are not consequences. #FreeJoshuaWong #JoshuaWong #G20"],
+         autoplay=True, unlisted=False),
+]
+
+import html as _h
+
+def _has(f):
+    return bool(f) and (f.startswith("http") or os.path.exists(os.path.join(ROOT, f.split("?")[0])))
+
+def _abs(f):
+    return f if f.startswith("http") else f"{SITE}/{f}"
+
+def reel_head(r, path, depth=0):
+    """Page head with link-preview tags that say 'this is a video', so platforms that can play it inline do."""
+    h = head(r["title"], r["desc"], path, depth)
+    img = r.get("card") or r.get("image")
+    if _has(img):
+        h = h.replace(f"{SITE}/images/share-card.jpg", _abs(img.split("?")[0]))
+    vid = _abs(r["src"])
+    tags = (f'<meta property="og:type" content="video.other">\n'
+            f'<meta property="og:video" content="{vid}">\n<meta property="og:video:secure_url" content="{vid}">\n'
+            f'<meta property="og:video:type" content="video/mp4">\n'
+            f'<meta property="og:video:width" content="{r["w"]}">\n<meta property="og:video:height" content="{r["h"]}">\n')
+    h = h.replace('<meta name="twitter:card"', tags + '<meta name="twitter:card"', 1)
+    if r.get("unlisted"):
         h = h.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
-    has = lambda f: bool(f) and (f.startswith("http") or os.path.exists(os.path.join(ROOT, f.split("?")[0])))
-    dl = f'<a class="btn" href="{REEL_DOWNLOAD}" download="Free-Joshua-Wong-video.mp4">Download the video (MP4, with captions)</a>' if has(REEL) else ""
-    if has(REEL_CAPTIONED):
-        dl += f'\n        <a class="btn" href="{REEL_CAPTIONED}" download>Download with captions (MP4)</a>'
-    if has(REEL_IMAGE):
-        dl += f'\n        <a class="btn ghost" href="{REEL_IMAGE}" download>Download the share image</a>'
-    poster = f' poster="{REEL_POSTER}"' if has(REEL_POSTER) else ""
-    player = (f'<div class="reel-player"><video controls preload="metadata" playsinline{poster}><source src="{REEL}" type="video/mp4">Your browser can’t play this video. <a href="{REEL_DOWNLOAD}" download="Free-Joshua-Wong-video.mp4">Download it instead.</a></video></div>'
-              if has(REEL) else '<div class="screen" style="display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:var(--ink-2)"><p style="margin:0;font-size:20px">The video will be here shortly.</p></div>')
-    posts = "".join(
-        f'\n        <div class="post"><p>{t} <b>#FreeJoshuaWong #JoshuaWong</b></p><button class="copy" type="button">Copy</button></div>'
-        for t in REEL_POSTS)
-    return h + nav("video.html") + page_head(
-        "Campaign video", "What has the Prime Minister<br><em>done for Joshua?</em>",
-        "Joshua Wong has been in prison since 23 November 2020. On 5 November 2026 he was given ten more years. Watch the video, download it and share it.") + f"""
+    return h
+
+def reel_page(r):
+    page_url = f"{SITE}/{r['page']}"
+    get_url = f"{SITE}/get/{r['slug']}/"
+    poster = f' poster="{r["poster"]}"' if _has(r.get("poster")) else ""
+    auto = " autoplay muted" if r.get("autoplay") else ""
+    has_v = _has(r["src"])
+    player = (f'<div class="reel-player"><video controls preload="metadata" playsinline{auto}{poster}><source src="{r["src"]}" type="video/mp4">Your browser can’t play this video. <a href="{r["src"]}" download="{r["name"]}">Download it instead.</a></video></div>'
+              if has_v else '<div class="screen" style="display:flex;align-items:center;justify-content:center;aspect-ratio:9/16;background:var(--ink-2)"><p style="margin:0;font-size:20px">The video will be here shortly.</p></div>')
+    share = (f'<div class="vshare"><button class="btn" type="button" data-share-file="{r["src"]}" data-name="{r["name"]}" data-text="{_h.escape(r["share_text"])}" data-fallback="Download the video (MP4)">Share the video</button>'
+             f'<p class="vshare-status" role="status" aria-live="polite"></p></div>') if has_v else ""
+    dl = f'<a class="btn ghost" href="{r["src"]}" download="{r["name"]}">Download the video (MP4)</a>' if has_v else ""
+    if _has(r.get("image")):
+        dl += f'\n        <a class="btn ghost" href="{r["image"]}" download>Download the share image</a>'
+    posts = "".join(f'\n        <div class="post"><p>{t}</p><button class="copy" type="button">Copy</button></div>' for t in r["posts"])
+    return reel_head(r, r["page"]) + nav(r["page"]) + page_head("Campaign video", r["h1"], r["lede"]) + f"""
 <section class="reel-sec">
   <div class="wrap reel-wrap">
     {player}
     <div class="reel-side">
-      <div class="label">Watch. Download. Post.</div>
-      <h3 class="reel-h">Post it.<br><span>Tag your MP.</span></h3>
-      <p class="reel-p">Download the video and post it on your own channels, with a line in your own words, or copy one of ours.</p>
+      <div class="label">Share it. Post it.</div>
+      <h3 class="reel-h">Post the video.<br><span>Not just the link.</span></h3>
+      <p class="reel-p">A video posted straight onto X, Instagram, WhatsApp or LinkedIn reaches far more people than a link. On a phone, press the button and choose where to post it. Our suggested caption is copied for you to paste.</p>
+      {share}
       <div class="video-dl">
         {dl}
       </div>
-      <p class="reel-note">On a phone, if it opens instead of downloading, press and hold the button and choose “Save”.</p>
+      <p class="reel-note">On a computer the button downloads the video for you to upload. If a phone opens the video instead of saving it, press and hold, then choose “Save”.</p>
       <div class="reel-posts">{posts}
       </div>
-      <div data-share data-url="{REEL_URL}" data-text="What has the Prime Minister done for Joshua Wong?"></div>
+      <div data-share data-url="{page_url}" data-text="{r['title']}"></div>
       <p class="reel-more">Want to do more? <a href="act.html#mp">Ask your MP to raise Joshua’s case</a>, or see what ministers have been <a href="index.html#asked">asked and what they have said</a>.</p>
     </div>
   </div>
 </section>
 """ + CTA.replace("{up}", "") + footer()
+
+def get_page(r):
+    """freejoshuawong.org/get/<slug>/ : starts the download as soon as it opens. Shared on its own, it still previews as the video."""
+    page = f"../../{r['page']}"
+    src = f"../../{r['src']}"
+    return reel_head(r, f"get/{r['slug']}/", depth=2).replace(f'content="{SITE}/get/{r["slug"]}/"', f'content="{SITE}/{r["page"]}"') + f"""<main class="get-page"><div class="wrap">
+  <div class="label">Free Joshua Wong</div>
+  <h1>Your download<br>is starting</h1>
+  <p>If it doesn’t start, <a id="dl" href="{src}" download="{r['name']}">press here to download the video</a>.</p>
+  <p>Or <a href="{page}">watch it and share it from the video page</a>.</p>
+</div></main>
+<script>
+(function () {{
+  var a = document.getElementById('dl');
+  if (!/[?&]nodl/.test(location.search)) setTimeout(function () {{ a.click(); }}, 300);
+}})();
+</script>
+</body></html>"""
+
+def video():
+    return reel_page(REELS[0])
 
 # ---------------- CONTACT ----------------
 # Messages are sent by Web3Forms to the inbox tied to this key (the address itself never appears on the site).
@@ -1559,6 +1624,14 @@ if __name__ == "__main__":
     import quotecards
     for v in quotecards.make_all():
         PAGES[f"voices/{v['slug']}.html"] = (lambda v=v: quote_page(v))
+    import videocard
+    for r in REELS:
+        if _has(r.get("poster")):
+            r["card"] = videocard.make(r.get("card_from") or r["poster"], f"images/{r['slug']}-card.jpg", play_y=r.get("play_y", 0.5))
+        if r["page"] != "video.html":
+            PAGES[r["page"]] = (lambda r=r: reel_page(r))
+        if _has(r["src"]):
+            PAGES[f"get/{r['slug']}/index.html"] = (lambda r=r: get_page(r))
     import hashlib
     ASSET_V = hashlib.md5(b"".join(open(os.path.join(ROOT, "assets", a), "rb").read() for a in ["site.css","site.js","press.js","voices.js","socials.js"])).hexdigest()[:8]
     for path, fn in PAGES.items():

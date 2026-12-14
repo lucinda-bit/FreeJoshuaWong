@@ -451,3 +451,57 @@ document.addEventListener('click', function (e) {
   document.body.appendChild(box);
   box.querySelector('.vlight-x').focus();
 });
+
+// ===== Share the video file itself (not a link) =====
+// <button data-share-file="media/x.mp4" data-name="Free-Joshua-Wong.mp4" data-text="caption"></button>
+// Phones: opens the share menu with the MP4 attached, so it lands in WhatsApp, Instagram, X etc. as a video.
+// The caption is copied at the same time, ready to paste. Where a browser can't share files, it downloads instead.
+(function () {
+  var btns = document.querySelectorAll('[data-share-file]');
+  if (!btns.length) return;
+  var cache = {};
+  function load(src) {
+    if (!cache[src]) cache[src] = fetch(src, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); });
+    return cache[src];
+  }
+  function canFiles() {
+    try { return !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.mp4', { type: 'video/mp4' })] })); }
+    catch (e) { return false; }
+  }
+  function download(src, name) {
+    var a = document.createElement('a'); a.href = src; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  var files = canFiles();
+  btns.forEach(function (b) {
+    var src = b.getAttribute('data-share-file'), name = b.getAttribute('data-name') || 'Free-Joshua-Wong.mp4';
+    var text = b.getAttribute('data-text') || '', label = b.textContent;
+    var st = b.parentNode.querySelector('.vshare-status');
+    var say = function (m) { if (st) st.textContent = m; };
+    if (!files) { b.textContent = b.getAttribute('data-fallback') || 'Download the video'; }
+    // Start fetching quietly once the button is on screen, so the share menu opens straight away when tapped
+    if (files && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { load(src).catch(function () {}); io.disconnect(); } });
+      io.observe(b);
+    }
+    var file = null; load(src).then(function (bl) { file = new File([bl], name, { type: 'video/mp4' }); }).catch(function () {});
+    b.addEventListener('click', function () {
+      if (text && navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+      if (!files) { download(src, name); say(text ? 'Downloading. Our suggested caption is copied, ready to paste.' : 'Downloading.'); return; }
+      var go = function (f) {
+        navigator.share({ files: [f], title: 'Free Joshua Wong', text: text }).then(function () {
+          say('Thank you for sharing.');
+          try { if (window.goatcounter) window.goatcounter.count({ path: 'share-file/' + name, event: true }); } catch (e) {}
+        }).catch(function (err) {
+          if (err && err.name === 'AbortError') { say(''); return; }
+          if (err && err.name === 'NotAllowedError') { b.textContent = 'Ready: tap to share'; say(''); return; }
+          download(src, name); say('Your phone wouldn’t share it, so it’s downloading instead.');
+        });
+      };
+      if (file) { b.textContent = label; say(text ? 'Caption copied, ready to paste.' : ''); go(file); return; }
+      b.disabled = true; b.textContent = 'Getting the video…';
+      load(src).then(function (bl) {
+        file = new File([bl], name, { type: 'video/mp4' }); b.disabled = false; b.textContent = label; go(file);
+      }).catch(function () { b.disabled = false; b.textContent = label; download(src, name); });
+    });
+  });
+})();

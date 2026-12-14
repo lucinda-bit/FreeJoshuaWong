@@ -23,3 +23,7 @@ Hosted on Netlify: every change pushed to `main` goes live automatically.
 - Print page for his friends: messages-print.html (unlisted). Pick a month and press Print.
 
 - Visitor counting: set `GOATCOUNTER` in `tools/build.py` to the site code from goatcounter.com, then rebuild. No cookies; counts page visits and plays of each video (shown in GoatCounter as `play/<video name>`). Leave it empty to switch counting off.
+
+- Campaign videos to download and post: add an entry to `REELS` in `tools/build.py` (MP4 in `media/`, poster JPG in `images/`), then rebuild. Each gets its own page with a "Share the video" button (on phones it shares the MP4 file itself, not a link, and copies the caption), a link preview with a play button, and a direct-download link at `freejoshuawong.org/get/<slug>/` for emails.
+  - Current: `video.html` (get/pm-video/) and `uk.html` "This is the UK" (get/uk-crackdown/).
+  - To swap in a better-quality file, replace the MP4, bump `?v=` in its `src`, set `w`/`h`, rebuild.
