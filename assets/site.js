@@ -468,10 +468,14 @@ document.addEventListener('click', function (e) {
     try { return !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.mp4', { type: 'video/mp4' })] })); }
     catch (e) { return false; }
   }
+  var lastDl = 0;
   function download(src, name) {
+    if (Date.now() - lastDl < 3000) return; lastDl = Date.now();
     var a = document.createElement('a'); a.href = src; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   }
-  var files = canFiles();
+  // Only phones and tablets get the share menu. Computers (Mac, Windows) can open a share menu too, but there a press should just download.
+  var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var files = isPhone && canFiles();
   btns.forEach(function (b) {
     var src = b.getAttribute('data-share-file'), name = b.getAttribute('data-name') || 'Free-Joshua-Wong.mp4';
     var text = b.getAttribute('data-text') || '', label = b.textContent;
