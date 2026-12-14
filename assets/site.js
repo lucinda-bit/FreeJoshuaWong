@@ -492,12 +492,12 @@ document.addEventListener('click', function (e) {
       if (text && navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
       if (!files) { download(src, name); say(text ? 'Downloading. Our suggested caption is copied, ready to paste.' : 'Downloading.'); return; }
       var go = function (f) {
-        navigator.share({ files: [f], title: 'Free Joshua Wong', text: text }).then(function () {
+        navigator.share({ files: [f] }).then(function () {
           say('Thank you for sharing.');
           try { if (window.goatcounter) window.goatcounter.count({ path: 'share-file/' + name, event: true }); } catch (e) {}
         }).catch(function (err) {
           if (err && err.name === 'AbortError') { say(''); return; }
-          if (err && err.name === 'NotAllowedError') { b.textContent = 'Ready: tap to share'; say(''); return; }
+          if (err && err.name === 'NotAllowedError') { b.textContent = 'Video ready: tap again to share'; say('The video has loaded. Tap the button again.'); return; }
           download(src, name); say('Your phone wouldn’t share it, so it’s downloading instead.');
         });
       };
