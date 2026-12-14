@@ -1515,7 +1515,7 @@ def reel_page(r):
       <div class="video-dl">
         {dl}
       </div>
-      <p class="reel-note">On a computer the button downloads the video for you to upload. If a phone opens the video instead of saving it, press and hold, then choose “Save”.</p>
+      <p class="reel-note">On a computer, the video downloads and X or LinkedIn opens with the caption ready: drag the video into the post. On a phone, if the video opens instead of sharing, press and hold it, then choose “Save”.</p>
       <div class="reel-posts">{posts}
       </div>
       <div data-share data-url="{page_url}" data-text="{r['title']}"></div>

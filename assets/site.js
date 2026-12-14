@@ -481,6 +481,25 @@ document.addEventListener('click', function (e) {
       b.textContent = b.getAttribute('data-fallback') || 'Download the video';
       // the main button already downloads here, so hide the duplicate download button for the same file
       document.querySelectorAll('.video-dl a[download]').forEach(function (a) { if (a.getAttribute('href') === src) a.style.display = 'none'; });
+      // Computers can't hand a file to X or LinkedIn, so: one click downloads the video AND opens a new post with the caption filled in
+      var row = document.createElement('div'); row.className = 'vshare-post';
+      var sites = [
+        ['X', 'https://x.com/intent/post?text=' + encodeURIComponent(text), 'X'],
+        ['LinkedIn', 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(text), 'LinkedIn']
+      ];
+      sites.forEach(function (site) {
+        var p = document.createElement('button'); p.type = 'button'; p.className = 'btn'; p.textContent = 'Download and post on ' + site[0];
+        p.addEventListener('click', function () {
+          download(src, name);
+          if (text && navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+          window.open(site[1], '_blank', 'noopener');
+          say('The video is downloading and ' + site[2] + ' has opened in a new tab with the caption in. Drag the video from your Downloads into the post (or click the photo/media icon and choose it), then post.');
+          try { if (window.goatcounter) window.goatcounter.count({ path: 'post-desktop/' + site[0] + '/' + name, event: true }); } catch (e) {}
+        });
+        row.appendChild(p);
+      });
+      b.classList.add('ghost');
+      b.parentNode.insertBefore(row, b);
     }
     // Start fetching quietly once the button is on screen, so the share menu opens straight away when tapped
     if (files && 'IntersectionObserver' in window) {
