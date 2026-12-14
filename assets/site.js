@@ -477,7 +477,11 @@ document.addEventListener('click', function (e) {
     var text = b.getAttribute('data-text') || '', label = b.textContent;
     var st = b.parentNode.querySelector('.vshare-status');
     var say = function (m) { if (st) st.textContent = m; };
-    if (!files) { b.textContent = b.getAttribute('data-fallback') || 'Download the video'; }
+    if (!files) {
+      b.textContent = b.getAttribute('data-fallback') || 'Download the video';
+      // the main button already downloads here, so hide the duplicate download button for the same file
+      document.querySelectorAll('.video-dl a[download]').forEach(function (a) { if (a.getAttribute('href') === src) a.style.display = 'none'; });
+    }
     // Start fetching quietly once the button is on screen, so the share menu opens straight away when tapped
     if (files && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { load(src).catch(function () {}); io.disconnect(); } });
