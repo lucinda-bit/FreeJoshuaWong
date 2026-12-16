@@ -6,6 +6,9 @@
 // via: if we link to a news report of the post rather than the post itself, name the outlet here.
 // id: optional; needed if one person has two quotes on the same date.
 window.VOICES = [
+  {date:"2026-11-18", kind:"parliament", who:"John Moolenaar, Robert Aderholt and Chris Smith", role:"Members of the US House of Representatives, urging President Trump to raise political prisoners with Xi Jinping", country:"US", where:"Statement", id:"us-house-members-2026-11-18",
+   quote:"… Joshua Wong, who turned 30 in jail and was recently sentenced to an additional 10 years in prison.",
+   url:"https://chinaselectcommittee.house.gov/media/press-releases/moolenaar-aderholt-smith-lead-members-in-urging-trump-to-raise-political-prisoners-with-xi-in-shenzhen"},
   {date:"2026-12-10", kind:"government", who:"European Union", role:"EU Delegation to China, statement on International Human Rights Day", country:"EU", where:"Statement",
    quote:"We continue to call for the immediate and unconditional release of Jimmy Lai, Chow Hang-tung, Joshua Wong …",
    url:"https://www.eeas.europa.eu/delegations/china/china-statement-international-human-rights-day-2026_en"},
