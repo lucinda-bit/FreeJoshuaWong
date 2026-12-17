@@ -11,6 +11,7 @@ window.MOMENTS = [
   {id:"sentence", label:"Ten more years",     when:"November 2026"}
 ];
 window.PRESS = [
+  {date:"2026-12-14", outlet:"Committee for Freedom in Hong Kong Foundation", type:"rights", region:"US", moment:"sentence", title:"From Teenage Activist to Political Prisoner — Frances Hui on Joshua Wong (podcast)", url:"https://hkuncensored.substack.com/p/from-teenage-activist-to-political-c3675d9d"},
   {date:"2026-12-12", outlet:"The Telegraph", type:"news", region:"UK", moment:"sentence", paywall:true, by:"Allegra Mendelson", title:"‘Disgraceful’ British MPs lying about Jimmy Lai, says Hong Kong", url:"https://www.telegraph.co.uk/world-news/2026/12/12/british-mps-lying-about-jimmy-lai-says-hong-kong/"},
   {date:"2026-12-10", outlet:"Hong Kong Watch", type:"rights", region:"UK", moment:"sentence", by:"Frances Bell", title:"Hong Kong Watch marks International Human Rights Day and its ninth anniversary", url:"https://www.hongkongwatch.org/all-posts/2026/12/10/hong-kong-watch-marks-international-human-rights-day-and-its-ninth-anniversary"},
   {date:"2026-12-04", outlet:"SBS News (Korea)", type:"news", region:"Asia", moment:"sentence", by:"Kim Minpyo", title:"Hong Kong Pro-Democracy Activist Joshua Wong Appeals 10-Year Prison Sentence", url:"https://news.sbs.co.kr/english/article.do?news_id=N1008878403"},
