@@ -359,11 +359,11 @@ window.addEventListener('DOMContentLoaded',function(){
 """ + footer(0, '<script src="assets/messages.js"></script>\n')
 
 LATEST = [
+    ("Radio Free Asia", "US congressional commission’s annual report names Joshua among the political prisoners whose release Washington should prioritise", "17 Dec 2026", "https://rfa.org/english/china/2026/12/17/china-us-congressional-report-hong-kong"),
     ("Committee for Freedom in Hong Kong Foundation", "Podcast: “From Teenage Activist to Political Prisoner”, Frances Hui on Joshua", "14 Dec 2026", "https://hkuncensored.substack.com/p/from-teenage-activist-to-political-c3675d9d"),
     ("The Telegraph", "Hong Kong calls British MPs “disgraceful” over Jimmy Lai; report notes Joshua’s 10-year sentence", "12 Dec 2026", "https://www.telegraph.co.uk/world-news/2026/12/12/british-mps-lying-about-jimmy-lai-says-hong-kong/"),
     ("EEAS · European Union", "EU Delegation to China, on Human Rights Day, calls for the immediate and unconditional release of Joshua, Jimmy Lai and Chow Hang-tung", "10 Dec 2026", "https://www.eeas.europa.eu/delegations/china/china-statement-international-human-rights-day-2026_en"),
     ("Hong Kong Watch", "Marks Human Rights Day: Joshua among the political prisoners who “remain behind bars”", "10 Dec 2026", "https://www.hongkongwatch.org/all-posts/2026/12/10/hong-kong-watch-marks-international-human-rights-day-and-its-ninth-anniversary"),
-    ("Hong Kong Watch", "Briefing on human rights developments in November 2026, including Joshua’s sentence and appeal", "7 Dec 2026", "https://www.hongkongwatch.org/all-posts/2026/12/7/hong-kong-watch-briefing-on-human-rights-developments-november-2026"),
 ]
 
 # ---------------- THE CASE ----------------
