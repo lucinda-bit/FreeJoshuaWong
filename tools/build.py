@@ -360,10 +360,10 @@ window.addEventListener('DOMContentLoaded',function(){
 
 LATEST = [
     ("Radio Free Asia", "US congressional commission’s annual report names Joshua among the political prisoners whose release Washington should prioritise", "17 Dec 2026", "https://rfa.org/english/china/2026/12/17/china-us-congressional-report-hong-kong"),
+    ("US House Select Committee", "Chairman John Moolenaar opens a hearing by naming Joshua among those who “remain unjustly imprisoned by the CCP”", "16 Dec 2026", "https://chinaselectcommittee.house.gov/media/press-releases/chairman-moolenaar-s-opening-statement-american-strength-and-our-enduring-competition-with-the-ccp"),
+    ("Lord Alton", "In a speech in Parliament, vows to keep pressing the British government to seek the release of Joshua and other political prisoners", "16 Dec 2026", "https://www.davidalton.net/2026/12/16/december-2026-lord-alton-speech-at-the-hong-kong-watch-annual-dinner-held-in-parliament/"),
     ("Committee for Freedom in Hong Kong Foundation", "Podcast: “From Teenage Activist to Political Prisoner”, Frances Hui on Joshua", "14 Dec 2026", "https://hkuncensored.substack.com/p/from-teenage-activist-to-political-c3675d9d"),
     ("The Telegraph", "Hong Kong calls British MPs “disgraceful” over Jimmy Lai; report notes Joshua’s 10-year sentence", "12 Dec 2026", "https://www.telegraph.co.uk/world-news/2026/12/12/british-mps-lying-about-jimmy-lai-says-hong-kong/"),
-    ("EEAS · European Union", "EU Delegation to China, on Human Rights Day, calls for the immediate and unconditional release of Joshua, Jimmy Lai and Chow Hang-tung", "10 Dec 2026", "https://www.eeas.europa.eu/delegations/china/china-statement-international-human-rights-day-2026_en"),
-    ("Hong Kong Watch", "Marks Human Rights Day: Joshua among the political prisoners who “remain behind bars”", "10 Dec 2026", "https://www.hongkongwatch.org/all-posts/2026/12/10/hong-kong-watch-marks-international-human-rights-day-and-its-ninth-anniversary"),
 ]
 
 # ---------------- THE CASE ----------------

@@ -6,6 +6,12 @@
 // via: if we link to a news report of the post rather than the post itself, name the outlet here.
 // id: optional; needed if one person has two quotes on the same date.
 window.VOICES = [
+  {date:"2026-12-16", kind:"parliament", who:"John Moolenaar", role:"Chairman of the US House Select Committee on the CCP, opening a committee hearing", country:"US", where:"US House of Representatives",
+   quote:"Jimmy Lai, Joshua Wong … and many others remain unjustly imprisoned by the CCP.",
+   url:"https://chinaselectcommittee.house.gov/media/press-releases/chairman-moolenaar-s-opening-statement-american-strength-and-our-enduring-competition-with-the-ccp"},
+  {date:"2026-12-16", kind:"parliament", who:"Lord Alton of Liverpool", role:"Crossbench peer, on what the British government should do; speech at the Hong Kong Watch annual dinner in Parliament", country:"UK", where:"Speech",
+   quote:"… to do everything in its power to seek the release of Jimmy Lai, Joshua Wong, Chow Hang-tung and other political prisoners …",
+   url:"https://www.davidalton.net/2026/12/16/december-2026-lord-alton-speech-at-the-hong-kong-watch-annual-dinner-held-in-parliament/"},
   {date:"2026-11-18", kind:"parliament", who:"John Moolenaar, Robert Aderholt and Chris Smith", role:"Members of the US House of Representatives, urging President Trump to raise political prisoners with Xi Jinping", country:"US", where:"Statement", id:"us-house-members-2026-11-18",
    quote:"… Joshua Wong, who turned 30 in jail and was recently sentenced to an additional 10 years in prison.",
    url:"https://chinaselectcommittee.house.gov/media/press-releases/moolenaar-aderholt-smith-lead-members-in-urging-trump-to-raise-political-prisoners-with-xi-in-shenzhen"},
