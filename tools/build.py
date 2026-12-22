@@ -1473,7 +1473,7 @@ REELS = [
          lede="This Christmas, Jimmy Lai, Benny Tai and Joshua Wong will be in prison in Hong Kong, with no prospect of getting out soon. Please share this short video before you switch off, so the world doesn’t forget three brave men who have fought for Hong Kong.",
          share_text="This Christmas, Jimmy Lai, Benny Tai and Joshua Wong will be in prison in Hong Kong. Let's not forget them. #FreeJoshuaWong #JoshuaWong #FreeJimmyLai",
          posts=["This Christmas, Jimmy Lai, Benny Tai and Joshua Wong will be in prison in Hong Kong. Let's not forget them. #FreeJoshuaWong #JoshuaWong #FreeJimmyLai"],
-         autoplay=True, unlisted=True),
+         autoplay=True, unlisted=True, builder="christmas_page"),
 ]
 
 import html as _h
@@ -1535,6 +1535,75 @@ def reel_page(r):
   </div>
 </section>
 """ + CTA.replace("{up}", "") + footer()
+
+XMAS_MEN = [
+    ("Jimmy Lai", "images/christmas/jimmy-lai.jpg", "2,185",
+     "Founder of Apple Daily, the pro-democracy newspaper forced to close in 2021. In custody since 31 December 2020. In February 2026 he was sentenced to 20 years under the National Security Law."),
+    ("Benny Tai", "images/christmas/benny-tai.jpg", "2,126",
+     "Legal scholar and co-founder of the Occupy Central movement. Held since 28 February 2021 over the unofficial 2020 democratic primary, he was sentenced in November 2024 to 10 years, the longest term in the case of the Hong Kong 47."),
+    ("Joshua Wong", "images/christmas/joshua-wong.jpg", "2,223",
+     "A leader of the 2014 Umbrella Movement. In prison since 23 November 2020 and due to be released in January 2027, on 5 November 2026 he was sentenced to ten more years. <a href=\"case.html\">Read Joshua’s story</a>"),
+]
+
+def christmas_page(r):
+    """Landing page for the Christmas 2026 video, sent to MPs and peers: the video, two steps, and the three men."""
+    text = r["share_text"]
+    cards = "".join(f"""
+      <article class="xm-card">
+        <img src="{img}" alt="{name}" width="400" height="600" loading="lazy">
+        <div class="xm-card-b">
+          <h3>{name}</h3>
+          <p class="xm-days"><b>{since}</b> days in prison on Christmas Day</p>
+          <p>{bio}</p>
+        </div>
+      </article>""" for name, img, since, bio in XMAS_MEN)
+    return reel_head(r, r["page"]) + nav(r["page"]) + f"""
+<main class="xm">
+<section class="xm-hero">
+  <div class="wrap xm-grid">
+    <div class="xm-player"><video controls autoplay muted playsinline preload="metadata" poster="{r['poster']}"><source src="{r['src']}" type="video/mp4">Your browser can’t play this video. <a href="{r['src']}" download="{r['name']}">Download it instead.</a></video></div>
+    <div class="xm-intro">
+      <div class="label">Christmas 2026</div>
+      <h1 class="xm-h1">This Christmas,<br><em>don’t forget them</em></h1>
+      <p class="xm-lede">Thank you for your support this year. Jimmy Lai, Benny Tai and Joshua Wong will spend Christmas in prison in Hong Kong, with no prospect of getting out soon.</p>
+      <p class="xm-ask">Please help make sure the world doesn’t forget three brave men who have fought for Hong Kong. Before you switch off, share this short video.</p>
+    </div>
+    <div class="xm-do">
+      <ol class="xm-steps">
+        <li><span class="xm-n">1</span><div class="xm-step">
+          <h2>Download the video</h2>
+          <div class="vshare"><button class="btn" type="button" data-share-file="{r['src']}" data-name="{r['name']}" data-text="{_h.escape(text)}" data-fallback="Download the video (MP4)">Share the video</button>
+          <p class="vshare-status" role="status" aria-live="polite"></p></div>
+          <div class="video-dl"><a class="btn ghost" href="{r['src']}" download="{r['name']}">Download the video (MP4)</a></div>
+        </div></li>
+        <li><span class="xm-n">2</span><div class="xm-step">
+          <h2>Post it on your channels</h2>
+          <p class="xm-sub">Using this text, if it helps:</p>
+          <div class="post"><p>{text}</p><button class="copy" type="button">Copy</button></div>
+        </div></li>
+      </ol>
+      <p class="xm-note">25 seconds, vertical, ready for X, Instagram, LinkedIn and WhatsApp. On a phone, “Share the video” sends the video itself, not a link. On a computer, it downloads and opens X or LinkedIn with the text ready: drag the video into the post.</p>
+    </div>
+  </div>
+</section>
+
+<section class="xm-men">
+  <div class="wrap">
+    <div class="label">Who they are</div>
+    <h2 class="sec">Three brave <em>men</em></h2>
+    <div class="xm-cards">{cards}
+    </div>
+  </div>
+</section>
+
+<section class="xm-thanks">
+  <div class="wrap">
+    <p class="xm-sign">With thanks and very happy Christmas wishes,<br><b>The Free Joshua Wong campaign</b></p>
+    <p class="xm-links"><a href="case.html">Joshua’s case</a><a href="index.html#asked">What ministers have said</a><a href="parliament.html">Joshua in Parliament</a><a href="contact.html?topic=parliament">Contact us</a></p>
+  </div>
+</section>
+</main>
+""" + footer()
 
 def get_page(r):
     """freejoshuawong.org/get/<slug>/ : starts the download as soon as it opens. Shared on its own, it still previews as the video."""
@@ -1640,7 +1709,7 @@ if __name__ == "__main__":
         if _has(r.get("poster")):
             r["card"] = videocard.make(r.get("card_from") or r["poster"], f"images/{r['slug']}-card.jpg", play_y=r.get("play_y", 0.5))
         if r["page"] != "video.html":
-            PAGES[r["page"]] = (lambda r=r: reel_page(r))
+            PAGES[r["page"]] = (lambda r=r: (globals()[r["builder"]] if r.get("builder") else reel_page)(r))
         if _has(r["src"]):
             PAGES[f"get/{r['slug']}/index.html"] = (lambda r=r: get_page(r))
     import hashlib
