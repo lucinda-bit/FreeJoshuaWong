@@ -1463,6 +1463,17 @@ REELS = [
          posts=["The Prime Minister is at the G20 with Xi Jinping. Here at home, Hong Kongers have bounties on their heads and letters asking them to inform on their neighbours. Will he raise it? Joshua Wong got ten more years. #FreeJoshuaWong #G20",
                 "Britain leads the G20 next year. Beijing’s crackdown already reaches our streets: bounties, informant letters, spying convictions at the Old Bailey. Words are not consequences. #FreeJoshuaWong #JoshuaWong #G20"],
          autoplay=True, unlisted=False),
+    # Christmas 2026 video for MPs: unlisted (noindex, not in the video lists) until Lucy says otherwise.
+    dict(page="christmas.html", slug="christmas", src="media/christmas-2026.mp4?v=1",
+         poster="images/christmas-2026-poster.jpg?v=1", play_y=0.12, image="",
+         w=1080, h=1920, name="Free-Joshua-Wong-Christmas-2026.mp4",
+         title="This Christmas, don’t forget Jimmy Lai, Benny Tai and Joshua Wong",
+         h1="This Christmas,<br><em>don’t forget them</em>",
+         desc="Jimmy Lai, Benny Tai and Joshua Wong will spend Christmas in prison in Hong Kong. Watch, download and share the video.",
+         lede="This Christmas, Jimmy Lai, Benny Tai and Joshua Wong will be in prison in Hong Kong, with no prospect of getting out soon. Please share this short video before you switch off, so the world doesn’t forget three brave men who have fought for Hong Kong.",
+         share_text="This Christmas, Jimmy Lai, Benny Tai and Joshua Wong will be in prison in Hong Kong. Let's not forget them. #FreeJoshuaWong #JoshuaWong #FreeJimmyLai",
+         posts=["This Christmas, Jimmy Lai, Benny Tai and Joshua Wong will be in prison in Hong Kong. Let's not forget them. #FreeJoshuaWong #JoshuaWong #FreeJimmyLai"],
+         autoplay=True, unlisted=True),
 ]
 
 import html as _h
