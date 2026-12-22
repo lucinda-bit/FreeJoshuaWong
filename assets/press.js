@@ -11,6 +11,7 @@ window.MOMENTS = [
   {id:"sentence", label:"Ten more years",     when:"November 2026"}
 ];
 window.PRESS = [
+  {date:"2026-12-18", outlet:"BBC News", type:"news", region:"UK", moment:"sentence", by:"Abel U, BBC Chinese", title:"Activist Joshua Wong was jailed for 10 years - his friends say he's worried they'll forget him", url:"https://www.bbc.co.uk/news/articles/crkgvv488pj9o"},
   {date:"2026-12-21", outlet:"Christian Today", type:"news", region:"UK", moment:"sentence", title:"Peer pledges to continue activism to free Jimmy Lai and Joshua Wong", url:"https://www.christiantoday.com/news/peer-pledges-to-continue-activism-to-free-jimmy-lai-and-joshua-wong"},
   {date:"2026-12-19", outlet:"Secret China (看中國)", type:"news", region:"US", moment:"sentence", by:"辛靜", title:"美眾院主席批中共不公正監禁黎智英、黃之鋒", url:"https://www.secretchina.com/news/b5/2026/12/19/1109009.html"},
   {date:"2026-12-16", outlet:"Lord Alton (davidalton.net)", type:"opinion", region:"UK", moment:"sentence", by:"Lord Alton of Liverpool", title:"Lord Alton speech at the Hong Kong Watch annual dinner held in Parliament", url:"https://www.davidalton.net/2026/12/16/december-2026-lord-alton-speech-at-the-hong-kong-watch-annual-dinner-held-in-parliament/"},
