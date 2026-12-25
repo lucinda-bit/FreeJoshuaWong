@@ -11,6 +11,7 @@ window.MOMENTS = [
   {id:"sentence", label:"Ten more years",     when:"November 2026"}
 ];
 window.PRESS = [
+  {date:"2026-12-20", outlet:"VOCO News (Taiwan)", type:"news", region:"Asia", moment:"sentence", title:"黃之鋒獄中來信曝光！加判10年後很怕被朋友遺忘 求情信嘆「幾如重回起點」", url:"https://news.vocofm.com/%E4%B8%AD%E5%9C%8B%E6%96%B0%E8%81%9E/223499/"},
   {date:"2026-12-18", outlet:"BBC News", type:"news", region:"UK", moment:"sentence", by:"Abel U, BBC Chinese", title:"Activist Joshua Wong was jailed for 10 years - his friends say he's worried they'll forget him", url:"https://www.bbc.co.uk/news/articles/crkgvv488pj9o"},
   {date:"2026-12-21", outlet:"Christian Today", type:"news", region:"UK", moment:"sentence", title:"Peer pledges to continue activism to free Jimmy Lai and Joshua Wong", url:"https://www.christiantoday.com/news/peer-pledges-to-continue-activism-to-free-jimmy-lai-and-joshua-wong"},
   {date:"2026-12-19", outlet:"Secret China (看中國)", type:"news", region:"US", moment:"sentence", by:"辛靜", title:"美眾院主席批中共不公正監禁黎智英、黃之鋒", url:"https://www.secretchina.com/news/b5/2026/12/19/1109009.html"},
