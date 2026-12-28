@@ -359,11 +359,11 @@ window.addEventListener('DOMContentLoaded',function(){
 """ + footer(0, '<script src="assets/messages.js"></script>\n')
 
 LATEST = [
+    ("The Pioneer (Germany)", "Nathan Law on Gabor Steingart’s podcast: Joshua sentenced to ten more years when he was due out in January", "23 Dec 2026", "https://www.thepioneer.de/originals/thepioneer-briefing-business-class-edition/podcasts/hongkong-aktivist-nathan-law-ueber-china-xi-und-trump-oder-afd-bilanz-2026-oder-melanias-hit"),
     ("Christian Today", "Reports Lord Alton’s pledge to keep pressing for the release of Jimmy Lai and Joshua", "21 Dec 2026", "https://www.christiantoday.com/news/peer-pledges-to-continue-activism-to-free-jimmy-lai-and-joshua-wong"),
     ("VOCO News (Taiwan)", "Taiwanese coverage of Joshua’s letters from prison and his fear of being forgotten", "20 Dec 2026", "https://news.vocofm.com/%E4%B8%AD%E5%9C%8B%E6%96%B0%E8%81%9E/223499/"),
     ("BBC News", "Joshua’s friends on the letters he sends from prison, and his fear of being forgotten", "18 Dec 2026", "https://www.bbc.co.uk/news/articles/crkgvv488pj9o"),
     ("Radio Free Asia", "US congressional commission’s annual report names Joshua among the political prisoners whose release Washington should prioritise", "17 Dec 2026", "https://rfa.org/english/china/2026/12/17/china-us-congressional-report-hong-kong"),
-    ("US House Select Committee", "Chairman John Moolenaar opens a hearing by naming Joshua among those who “remain unjustly imprisoned by the CCP”", "16 Dec 2026", "https://chinaselectcommittee.house.gov/media/press-releases/chairman-moolenaar-s-opening-statement-american-strength-and-our-enduring-competition-with-the-ccp"),
 ]
 
 # ---------------- THE CASE ----------------

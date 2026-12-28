@@ -11,6 +11,10 @@ window.MOMENTS = [
   {id:"sentence", label:"Ten more years",     when:"November 2026"}
 ];
 window.PRESS = [
+  {date:"2026-12-23", outlet:"The Pioneer · Morning Briefing (Germany)", type:"news", region:"Europe", moment:"sentence", paywall:true, by:"Gabor Steingart", title:"Podcast: Hongkong-Aktivist Nathan Law über China, Xi und Trump", url:"https://www.thepioneer.de/originals/thepioneer-briefing-business-class-edition/podcasts/hongkong-aktivist-nathan-law-ueber-china-xi-und-trump-oder-afd-bilanz-2026-oder-melanias-hit"},
+  {date:"2026-11-06", outlet:"Economic Daily News (Taiwan)", type:"news", region:"Asia", moment:"sentence", title:"衛報揭黃之鋒獄中書信　稱擔心世人遺忘香港", url:"https://money.udn.com/money/story/6721/9862823"},
+  {date:"2026-11-05", outlet:"Liberty Times (Taiwan)", type:"news", region:"Asia", moment:"sentence", by:"陳成良", title:"最怕香港被遺忘！黃之鋒再判10年 英媒獨家披露獄中心聲", url:"https://news.ltn.com.tw/news/world/breakingnews/5630795"},
+  {date:"2026-09-02", outlet:"NPR", type:"news", region:"US", moment:"plea", by:"Jennifer Pak", title:"Prominent Hong Kong activist pleads guilty to colluding with foreign interests", url:"https://www.npr.org/transcripts/nx-s1-5953884"},
   {date:"2026-12-20", outlet:"VOCO News (Taiwan)", type:"news", region:"Asia", moment:"sentence", title:"黃之鋒獄中來信曝光！加判10年後很怕被朋友遺忘 求情信嘆「幾如重回起點」", url:"https://news.vocofm.com/%E4%B8%AD%E5%9C%8B%E6%96%B0%E8%81%9E/223499/"},
   {date:"2026-12-18", outlet:"BBC News", type:"news", region:"UK", moment:"sentence", by:"Abel U, BBC Chinese", title:"Activist Joshua Wong was jailed for 10 years - his friends say he's worried they'll forget him", url:"https://www.bbc.co.uk/news/articles/crkgvv488pj9o"},
   {date:"2026-12-21", outlet:"Christian Today", type:"news", region:"UK", moment:"sentence", title:"Peer pledges to continue activism to free Jimmy Lai and Joshua Wong", url:"https://www.christiantoday.com/news/peer-pledges-to-continue-activism-to-free-jimmy-lai-and-joshua-wong"},
