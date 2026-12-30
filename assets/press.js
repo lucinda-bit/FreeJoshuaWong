@@ -12,6 +12,7 @@ window.MOMENTS = [
 ];
 window.PRESS = [
   {date:"2026-12-29", outlet:"The Witness (法庭線)", type:"news", region:"Asia", moment:"sentence", title:"年度案件回顧　2026法生了哪些事？", url:"https://thewitnesshk.com/%E5%B9%B4%E5%BA%A6%E6%A1%88%E4%BB%B6%E5%9B%9E%E9%A1%A7-2026%E6%B3%95%E7%94%9F%E4%BA%86%E5%93%AA%E4%BA%9B%E4%BA%8B"},
+  {date:"2026-12-27", outlet:"The Epoch Times Hong Kong (大紀元)", type:"news", region:"Asia", moment:"sentence", title:"【回顧2026｜政治篇】黎智英囚廿年、黃之鋒囚十年、國安屢搜獨立書店、港首推五年規劃", url:"https://hk.epochtimes.com/news/2026-12-27/664631"},
   {date:"2026-12-23", outlet:"The Pioneer · Morning Briefing (Germany)", type:"news", region:"Europe", moment:"sentence", paywall:true, by:"Gabor Steingart", title:"Podcast: Hongkong-Aktivist Nathan Law über China, Xi und Trump", url:"https://www.thepioneer.de/originals/thepioneer-briefing-business-class-edition/podcasts/hongkong-aktivist-nathan-law-ueber-china-xi-und-trump-oder-afd-bilanz-2026-oder-melanias-hit"},
   {date:"2026-11-06", outlet:"Economic Daily News (Taiwan)", type:"news", region:"Asia", moment:"sentence", title:"衛報揭黃之鋒獄中書信　稱擔心世人遺忘香港", url:"https://money.udn.com/money/story/6721/9862823"},
   {date:"2026-11-05", outlet:"Liberty Times (Taiwan)", type:"news", region:"Asia", moment:"sentence", by:"陳成良", title:"最怕香港被遺忘！黃之鋒再判10年 英媒獨家披露獄中心聲", url:"https://news.ltn.com.tw/news/world/breakingnews/5630795"},

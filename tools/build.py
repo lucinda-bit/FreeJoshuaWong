@@ -360,10 +360,10 @@ window.addEventListener('DOMContentLoaded',function(){
 
 LATEST = [
     ("The Witness (Hong Kong)", "Hong Kong court reporters’ review of 2026 records Joshua’s ten-year sentence and his appeal", "29 Dec 2026", "https://thewitnesshk.com/%E5%B9%B4%E5%BA%A6%E6%A1%88%E4%BB%B6%E5%9B%9E%E9%A1%A7-2026%E6%B3%95%E7%94%9F%E4%BA%86%E5%93%AA%E4%BA%9B%E4%BA%8B"),
+    ("The Epoch Times Hong Kong", "Year-in-review of Hong Kong politics in 2026 records Joshua’s ten-year sentence and his appeal", "27 Dec 2026", "https://hk.epochtimes.com/news/2026-12-27/664631"),
     ("The Pioneer (Germany)", "Nathan Law on Gabor Steingart’s podcast: Joshua sentenced to ten more years when he was due out in January", "23 Dec 2026", "https://www.thepioneer.de/originals/thepioneer-briefing-business-class-edition/podcasts/hongkong-aktivist-nathan-law-ueber-china-xi-und-trump-oder-afd-bilanz-2026-oder-melanias-hit"),
     ("Christian Today", "Reports Lord Alton’s pledge to keep pressing for the release of Jimmy Lai and Joshua", "21 Dec 2026", "https://www.christiantoday.com/news/peer-pledges-to-continue-activism-to-free-jimmy-lai-and-joshua-wong"),
     ("VOCO News (Taiwan)", "Taiwanese coverage of Joshua’s letters from prison and his fear of being forgotten", "20 Dec 2026", "https://news.vocofm.com/%E4%B8%AD%E5%9C%8B%E6%96%B0%E8%81%9E/223499/"),
-    ("BBC News", "Joshua’s friends on the letters he sends from prison, and his fear of being forgotten", "18 Dec 2026", "https://www.bbc.co.uk/news/articles/crkgvv488pj9o"),
 ]
 
 # ---------------- THE CASE ----------------
