@@ -359,11 +359,11 @@ window.addEventListener('DOMContentLoaded',function(){
 """ + footer(0, '<script src="assets/messages.js"></script>\n')
 
 LATEST = [
+    ("BBC News Chinese", "BBC Chinese review of Hong Kong and Macau in 2026 records Joshua’s ten-year sentence", "29 Dec 2026", "https://tw.news.yahoo.com/2026%E6%B8%AF%E6%BE%B3%E5%B9%B4%E7%B5%82%E5%9B%9E%E9%A1%A7-%E5%9C%8B%E5%AE%89%E6%A1%88%E4%BB%B6%E5%88%A4%E6%B1%BA-%E5%AE%8F%E7%A6%8F%E8%8B%91%E5%A4%A7%E7%81%AB%E8%BF%BD%E8%B2%AC-%E9%A6%99%E6%B8%AF%E9%A6%96%E5%80%8B%E4%BA%94%E5%B9%B4%E8%A6%8F%E5%8A%83-002415382.html"),
     ("The Witness (Hong Kong)", "Hong Kong court reporters’ review of 2026 records Joshua’s ten-year sentence and his appeal", "29 Dec 2026", "https://thewitnesshk.com/%E5%B9%B4%E5%BA%A6%E6%A1%88%E4%BB%B6%E5%9B%9E%E9%A1%A7-2026%E6%B3%95%E7%94%9F%E4%BA%86%E5%93%AA%E4%BA%9B%E4%BA%8B"),
     ("The Epoch Times Hong Kong", "Year-in-review of Hong Kong politics in 2026 records Joshua’s ten-year sentence and his appeal", "27 Dec 2026", "https://hk.epochtimes.com/news/2026-12-27/664631"),
+    ("Sing Tao Daily", "Year-in-review of Hong Kong in 2026 records Joshua’s ten-year sentence for collusion", "25 Dec 2026", "https://www.singtaousa.com/2026/12/25/news/china/2026-review-national-security-sentencing-fire-report/"),
     ("The Pioneer (Germany)", "Nathan Law on Gabor Steingart’s podcast: Joshua sentenced to ten more years when he was due out in January", "23 Dec 2026", "https://www.thepioneer.de/originals/thepioneer-briefing-business-class-edition/podcasts/hongkong-aktivist-nathan-law-ueber-china-xi-und-trump-oder-afd-bilanz-2026-oder-melanias-hit"),
-    ("Christian Today", "Reports Lord Alton’s pledge to keep pressing for the release of Jimmy Lai and Joshua", "21 Dec 2026", "https://www.christiantoday.com/news/peer-pledges-to-continue-activism-to-free-jimmy-lai-and-joshua-wong"),
-    ("VOCO News (Taiwan)", "Taiwanese coverage of Joshua’s letters from prison and his fear of being forgotten", "20 Dec 2026", "https://news.vocofm.com/%E4%B8%AD%E5%9C%8B%E6%96%B0%E8%81%9E/223499/"),
 ]
 
 # ---------------- THE CASE ----------------
