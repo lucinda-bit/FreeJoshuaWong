@@ -11,6 +11,9 @@ window.MOMENTS = [
   {id:"sentence", label:"Ten more years",     when:"November 2026"}
 ];
 window.PRESS = [
+  {date:"2026-12-29", outlet:"South China Morning Post", type:"news", region:"Asia", moment:"sentence", paywall:true, by:"Brian Wong", title:"National security cases, Abby Choi murder: Hong Kong’s biggest trials of 2026", url:"https://www.scmp.com/news/hong-kong/law-and-crime/article/3379626/national-security-cases-abby-choi-murder-hong-kongs-biggest-trials-2026"},
+  {date:"2026-12-23", outlet:"Münster Aktuell (Germany)", type:"news", region:"Europe", moment:"sentence", by:"Tim Eichler", title:"Demokratieaktivist Nathan Law kritisiert Trumps Nähe zu China und spricht über Joshua Wongs Zukunft", url:"https://ms-aktuell.de/welt/nathan-law-wong-23-12-2026/"},
+  {date:"2026-11-07", outlet:"Economic Daily News (Taiwan)", type:"news", region:"Asia", moment:"sentence", by:"陳宥菘", title:"黃之鋒被加判10年重刑 邱垂正聲援：無法無罪獲釋 將成香港汙點", url:"https://money.udn.com/money/story/6721/9863896"},
   {date:"2026-12-29", outlet:"BBC News Chinese (via Yahoo News Taiwan)", type:"news", region:"UK", moment:"sentence", title:"2026港澳年終回顧：國安案件判決、宏福苑大火追責、香港首個五年規劃", url:"https://tw.news.yahoo.com/2026%E6%B8%AF%E6%BE%B3%E5%B9%B4%E7%B5%82%E5%9B%9E%E9%A1%A7-%E5%9C%8B%E5%AE%89%E6%A1%88%E4%BB%B6%E5%88%A4%E6%B1%BA-%E5%AE%8F%E7%A6%8F%E8%8B%91%E5%A4%A7%E7%81%AB%E8%BF%BD%E8%B2%AC-%E9%A6%99%E6%B8%AF%E9%A6%96%E5%80%8B%E4%BA%94%E5%B9%B4%E8%A6%8F%E5%8A%83-002415382.html"},
   {date:"2026-12-29", outlet:"The Witness (法庭線)", type:"news", region:"Asia", moment:"sentence", title:"年度案件回顧　2026法生了哪些事？", url:"https://thewitnesshk.com/%E5%B9%B4%E5%BA%A6%E6%A1%88%E4%BB%B6%E5%9B%9E%E9%A1%A7-2026%E6%B3%95%E7%94%9F%E4%BA%86%E5%93%AA%E4%BA%9B%E4%BA%8B"},
   {date:"2026-12-27", outlet:"The Epoch Times Hong Kong (大紀元)", type:"news", region:"Asia", moment:"sentence", title:"【回顧2026｜政治篇】黎智英囚廿年、黃之鋒囚十年、國安屢搜獨立書店、港首推五年規劃", url:"https://hk.epochtimes.com/news/2026-12-27/664631"},
